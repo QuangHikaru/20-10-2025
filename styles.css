@@ -1,0 +1,107 @@
+/* Minimal 20/10 card — HTML + CSS only */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&display=swap');
+
+:root{
+  --bg1:#fff1f2;
+  --bg2:#fff7ed;
+  --ink:#1f2937;
+  --accent:#f43f5e; /* rose-500 */
+  --muted:#6b7280;
+  --card:#ffffffcc;
+  --ring:#fecaca;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Be Vietnam Pro', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji','Segoe UI Emoji';
+  color:var(--ink);
+  background: radial-gradient(1200px 800px at 10% 10%, var(--bg1), transparent),
+              radial-gradient(1200px 800px at 90% 90%, var(--bg2), transparent),
+              #fff;
+}
+
+.wrap{
+  min-height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:32px 16px;
+  gap:24px;
+}
+
+.card{
+  width:min(680px, 92vw);
+  background:var(--card);
+  border:1px solid #fce7f3;
+  border-radius:24px;
+  backdrop-filter:saturate(140%) blur(6px);
+  box-shadow: 0 10px 30px rgba(244,63,94,0.10), 0 2px 6px rgba(16,24,40,0.08);
+  padding:28px 28px 24px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* subtle geometric ornament */
+.card::before, .card::after{
+  content:"";
+  position:absolute;
+  width:220px; height:220px;
+  border-radius:32px;
+  background:linear-gradient(135deg, rgba(244,63,94,.12), rgba(251,191,36,.12));
+  filter:blur(10px);
+  z-index:-1;
+}
+.card::before{ top:-60px; right:-60px; transform:rotate(18deg) }
+.card::after{ bottom:-70px; left:-70px; transform:rotate(-12deg) }
+
+.date{
+  display:inline-block;
+  font-weight:600;
+  letter-spacing:.08em;
+  color:var(--accent);
+  background:#fff;
+  border:1px solid var(--ring);
+  border-radius:999px;
+  padding:6px 12px;
+  box-shadow:0 1px 0 #fff inset, 0 1px 2px rgba(0,0,0,.04);
+  margin-bottom:10px;
+}
+
+h1{
+  font-size:clamp(26px, 4.2vw, 40px);
+  line-height:1.2;
+  margin:6px 0 10px;
+}
+.name{ color:var(--accent) }
+
+.msg{
+  font-size:clamp(16px, 2.6vw, 18px);
+  line-height:1.8;
+  color:#374151;
+  margin:0 0 10px;
+}
+
+.sig{
+  margin:6px 0 0;
+  color:var(--muted);
+  font-size:15px;
+}
+
+.foot{
+  font-size:14px;
+  color:#6b7280;
+  text-align:center;
+}
+.hint{ color:#9ca3af }
+code{ background:#fff; border:1px solid #e5e7eb; padding:.1em .35em; border-radius:6px }
+
+/* Print-friendly */
+@media print{
+  body{ background:white }
+  .wrap{ padding:0 }
+  .foot{ display:none }
+  .card{ width:100%; border-radius:0; border:none; box-shadow:none }
+}
